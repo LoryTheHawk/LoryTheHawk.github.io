@@ -222,6 +222,11 @@ p, li, dt, figcaption { text-wrap: pretty; }
   cursor: pointer;
 }
 .pill:hover { border-color: var(--accent); }
+.nav__menu { display: none; place-items: center; padding: 0; }
+.nav__menu svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.nav__menu path { transform-origin: 12px 12px; transition: transform 0.2s; }
+.nav.is-open .nav__menu .l1 { transform: translateY(4px) rotate(45deg); }
+.nav.is-open .nav__menu .l2 { transform: translateY(-4px) rotate(-45deg); }
 
 /* ---------- Tab bar (phones) ---------- */
 .tabbar { display: none; }
@@ -617,7 +622,25 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
   .about { grid-template-columns: minmax(0, 1fr); }
   .about__photo { width: 100%; max-width: 420px; margin: 0 auto; }
   .nav { width: calc(100% - 24px); justify-content: space-between; }
-  .nav__links { display: none; }
+  .nav__menu { display: grid; }
+  /* sections open from the menu button as a glass panel */
+  .nav__links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+    border-radius: 24px;
+    background: var(--bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-hi), 0 24px 60px rgba(0, 0, 0, 0.3);
+  }
+  .nav.is-open .nav__links { display: flex; animation: pop 0.2s ease-out; }
+  .nav__links a { padding: 0.8rem 1rem; border-radius: 16px; font-size: 1rem; color: var(--text); }
+  .nav__links a:hover, .nav__links a:focus-visible { background: var(--accent-soft); color: var(--accent); }
   .hiring { font-size: 0.82rem; padding: 0.4rem 0.85rem; }
   .hiring__long { display: none; }
   .hiring__short { display: inline; }
@@ -692,7 +715,7 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
 
   <header class="nav float">
     <a href="#top" class="nav__logo" id="hawk" title="Click me!" aria-label="Lorenzo Ferraioli, back to top"><img src="avatar-96.jpg" alt="Lorenzo Ferraioli" width="40" height="40" style="border-radius:50%" /></a>
-    <nav class="nav__links" aria-label="Main">
+    <nav class="nav__links" id="navLinks" aria-label="Main">
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#education" data-i18n="nav.education">Education</a>
       <a href="#experience" data-i18n="nav.experience">Experience</a>
@@ -703,6 +726,7 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
     <div class="nav__tools">
       <button class="pill" id="lang" type="button" title="Switch language / Cambia lingua">IT</button>
       <button class="pill" id="theme" type="button" aria-label="Toggle theme">☀️</button>
+      <button class="pill nav__menu" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg></button>
     </div>
   </header>
 
@@ -1242,6 +1266,6 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
   </dialog>
 
   <div class="flyer" id="flyer" aria-hidden="true">🦅</div>
-  <script src="script.js?v=27" defer></script>
+  <script src="script.js?v=28" defer></script>
 </body>
 </html>

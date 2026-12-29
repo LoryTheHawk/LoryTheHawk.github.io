@@ -349,6 +349,15 @@ toTop.addEventListener("click", (e) => {
 });
 toggleToTop();
 
+// ===== Mobile menu: sections in a glass panel =====
+const nav = $(".nav");
+const menuBtn = $("#menuBtn");
+const setMenu = (open) => { nav.classList.toggle("is-open", open); menuBtn.setAttribute("aria-expanded", open); };
+menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+$$("#navLinks a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); menuBtn.focus(); } });
+document.addEventListener("click", (e) => { if (!nav.contains(e.target)) setMenu(false); });
+
 // ===== Tab bar (phones): mark the section in view =====
 const tabs = $$(".tabbar a");
 const tabFor = (id) => tabs.find((a) => a.getAttribute("href") === "#" + id);
