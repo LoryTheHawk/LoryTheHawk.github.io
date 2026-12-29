@@ -16,11 +16,11 @@ const IT = {
   "nav.contact": "Contatti",
   "hero.hiring": "Cerco uno <b>stage</b> in IB e mercati dei capitali · <b>gen 2027</b>, Europa",
   "hero.hiringShort": "Cerco uno <b>stage</b> · gen 2027",
-  "hero.eyebrow": "📍 Milano → ora a Varsavia 🇵🇱",
+  "hero.eyebrow": "Milano → ora a Varsavia",
   "hero.lead": "Studente della Laurea Magistrale in Banking &amp; Finance all'<strong>Università Cattolica di Milano</strong>, in Erasmus alla <strong>Kozminski University</strong>. Appassionato di investment banking, mercati dei capitali e di tutto ciò che un buon modello può spiegare.",
   "hero.cta1": "Contattami",
   "chart.name": "Lorenzo Ferraioli S.p.A.<br />Borsa della Vita",
-  "chart.hint": "Passa sui punti per vedere le tappe 👆",
+  "chart.hint": "Passa sui punti per vedere le tappe",
   "stats.cities": "città in cui ho studiato: Roma, Milano, Varsavia",
   "stats.bsc": "voto di laurea triennale, con lode",
   "stats.fs": "bilanci analizzati per la CFA Challenge",
@@ -37,15 +37,15 @@ const IT = {
   "about.h4.t": "Side quest",
   "about.h4.d": "Programmo in R, Python e HTML / CSS / JS, come questo sito",
   "edu.title": "Formazione",
-  "edu.k.date": "Autunno 2026 · Varsavia 🇵🇱",
+  "edu.k.date": "Autunno 2026 · Varsavia",
   "edu.k.role": "Semestre di scambio · #24 al mondo e #1 in Europa centro-orientale (FT 2026)",
   "edu.k.desc": "Percorso CFA: Portfolio Management, Alternative Investments, M&amp;A e Advanced Risk Management.",
-  "edu.u.date": "2025 – 2027 · Milano 🇮🇹",
+  "edu.u.date": "2025 – 2027 · Milano",
   "edu.u.role": "Laurea Magistrale in Banking and Finance",
-  "edu.s.date": "2022 – 2025 · Roma 🇮🇹",
+  "edu.s.date": "2022 – 2025 · Roma",
   "edu.s.role": "Laurea Triennale in Banca, Assicurazioni e Mercati Finanziari · 110/110 e lode",
-  "edu.s.thesis": "🎓 Tesi: <em>“Catastrofi naturali, finanza e assicurazione: il ruolo dei Cat Bond nel nuovo contesto normativo italiano”</em>",
-  "edu.s.read": "📖 Leggi l'estratto",
+  "edu.s.thesis": "Tesi: <em>“Catastrofi naturali, finanza e assicurazione: il ruolo dei Cat Bond nel nuovo contesto normativo italiano”</em>",
+  "edu.s.read": "Leggi l'estratto",
   "exp.title": "Esperienze",
   "exp.cfa.desc": "Equity research approfondita su <strong>Industrie De Nora S.p.A.</strong>, quotata alla Borsa Italiana.",
   "exp.cfa.l1": "Analizzati oltre 10 bilanci, trend di settore e posizionamento competitivo",
@@ -68,16 +68,16 @@ const IT = {
   "proj.cars.k1": "CAGR reale dal '94",
   "proj.cars.k2": "Corr. con S&amp;P 500",
   "proj.cars.k3": "Rend. netto / anno",
-  "proj.read": "📖 Leggi l'estratto",
+  "proj.read": "Leggi l'estratto",
   "proj.visit": "Visita il sito ↗",
   "proj.site.role": "Questo sito",
   "proj.site.desc": "Fatto a mano in HTML, CSS e JavaScript: grafico animato della carriera, barra dei titoli di borsa, switch IT/EN e tema chiaro/scuro. Nessun framework, ospitato su GitHub Pages.",
   "proj.code": "Codice sorgente ↗",
   "skills.title": "Competenze",
-  "skills.fin": "📈 Finanza",
-  "skills.tech": "💻 Tecnologia",
-  "skills.lang": "🗣️ Lingue",
-  "skills.soft": "🤝 Soft skill",
+  "skills.fin": "Finanza",
+  "skills.tech": "Tecnologia",
+  "skills.lang": "Lingue",
+  "skills.soft": "Soft skill",
   "skills.s1": "Capacità analitiche",
   "skills.s2": "Problem solving",
   "skills.s3": "Lavoro di squadra",
@@ -95,12 +95,12 @@ const IT = {
   "int.football": "Calcio",
   "int.travel": "Viaggi",
   "int.cooking": "Cucina",
-  "int.hint": "Tocca una card per una curiosità 👆",
+  "int.hint": "Tocca una card per una curiosità",
   "int.f1": "⛺ 14 anni nell'AGESCI: so montare una tenda sotto la pioggia e un DCF sotto scadenza.",
   "int.f2": "⚽ Il calcio mi ha insegnato che anche le migliori strategie hanno bisogno di gioco di squadra.",
   "int.f3": "✈️ Roma, Milano, Varsavia… il mio portafoglio di città è ben diversificato.",
   "int.f4": "🍝 Regola numero uno: la pasta non si spezza. Mai. È un vincolo di bilancio non negoziabile.",
-  "contact.title": "Parliamo di finanza (o di pasta) 🤝",
+  "contact.title": "Parliamo di finanza (o di pasta)",
   "footer.clock": "a Varsavia",
   "footer.cv": "Apri il CV",
   "footer.close": "LRNZ chiude a <b class=\"mono\">110,00 ▲</b>",
@@ -348,4 +348,16 @@ toTop.addEventListener("click", (e) => {
   scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 });
 toggleToTop();
+
+// ===== Tab bar (phones): mark the section in view =====
+const tabs = $$(".tabbar a");
+const tabFor = (id) => tabs.find((a) => a.getAttribute("href") === "#" + id);
+const tabObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    tabs.forEach((a) => a.removeAttribute("aria-current"));
+    tabFor(e.target.id)?.setAttribute("aria-current", "true");
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+["about", "projects", "skills", "contact"].forEach((id) => tabObserver.observe(document.getElementById(id)));
 applyLang();

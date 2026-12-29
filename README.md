@@ -22,7 +22,7 @@ Plain **HTML, CSS and JavaScript**: no frameworks, no build step. Hosted for fre
 ```
 index.html   → content (English) and inlined CSS: design, themes, animations
 script.js    → Italian translations, chart, ticker, interactions
-fonts/       → self-hosted Fraunces, Inter and JetBrains Mono (OFL)
+fonts/       → self-hosted Inter and JetBrains Mono (OFL)
 ```
 
 Run it locally by simply opening `index.html` in your browser.
