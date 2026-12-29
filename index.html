@@ -120,7 +120,7 @@
 
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 body {
   margin: 0;
   font-family: "Inter", system-ui, -apple-system, sans-serif;
@@ -182,8 +182,7 @@ p, li, dt, figcaption { text-wrap: pretty; }
 
 /* ---------- Floating nav ---------- */
 .nav {
-  position: sticky;
-  top: 12px;
+  position: relative;
   z-index: 30;
   width: max-content;
   max-width: calc(100% - 24px);
@@ -621,7 +620,8 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
   .hero { grid-template-columns: minmax(0, 1fr); }
   .about { grid-template-columns: minmax(0, 1fr); }
   .about__photo { width: 100%; max-width: 420px; margin: 0 auto; }
-  .nav { width: calc(100% - 24px); justify-content: space-between; }
+  /* phones keep the bar on screen: it holds the menu button */
+  .nav { position: sticky; top: 12px; width: calc(100% - 24px); justify-content: space-between; }
   .nav__menu { display: grid; }
   /* sections open from the menu button as a glass panel */
   .nav__links {
