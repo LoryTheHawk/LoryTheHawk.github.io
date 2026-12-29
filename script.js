@@ -29,7 +29,7 @@ const IT = {
   "about.lead": "Studente di finanza tra <strong>Milano</strong> e <strong>Varsavia</strong>, con l'obiettivo dell'<strong>investment banking</strong> e dei <strong>mercati dei capitali</strong>.",
   "about.now": "In questo momento",
   "about.h1.t": "Focus",
-  "about.h1.d": "Investment banking, M&amp;A e mercati dei capitali",
+  "about.h1.d": "Investment banking (M&amp;A / ECM) e mercati dei capitali",
   "about.h2.t": "Strumenti",
   "about.h2.d": "Modellazione finanziaria, analisi quantitativa, valutazione del rischio",
   "about.h3.t": "Approccio",
@@ -37,26 +37,26 @@ const IT = {
   "about.h4.t": "Side quest",
   "about.h4.d": "Programmo in R, Python e HTML / CSS / JS, come questo sito",
   "edu.title": "Formazione",
-  "edu.k.date": "Autunno 2026 · Varsavia",
-  "edu.k.role": "Semestre di scambio · #24 al mondo e #1 in Europa centro-orientale (FT 2026)",
-  "edu.k.desc": "Percorso CFA: Portfolio Management, Alternative Investments, M&amp;A e Advanced Risk Management.",
-  "edu.u.date": "2025 – 2027 · Milano",
+  "edu.k.date": "Set 2026 – Feb 2027 · Varsavia",
+  "edu.k.role": "Semestre di scambio · #1 business school dell'Europa centro-orientale, #24 al mondo (FT 2026)",
+  "edu.k.desc": "Corsi principali: M&amp;A, Portfolio Management, Alternative Investments e Advanced Risk Management.",
+  "edu.u.date": "2025 – 2027 (previsto) · Milano",
   "edu.u.role": "Laurea Magistrale in Banking and Finance",
   "edu.s.date": "2022 – 2025 · Roma",
   "edu.s.role": "Laurea Triennale in Banca, Assicurazioni e Mercati Finanziari · 110/110 e lode",
   "edu.s.thesis": "Tesi: <em>“Catastrofi naturali, finanza e assicurazione: il ruolo dei Cat Bond nel nuovo contesto normativo italiano”</em>",
   "edu.s.read": "Leggi l'estratto",
   "exp.title": "Esperienze",
-  "exp.cfa.desc": "Equity research approfondita su <strong>Industrie De Nora S.p.A.</strong>, quotata alla Borsa Italiana.",
-  "exp.cfa.l1": "Analizzati oltre 10 bilanci, trend di settore e posizionamento competitivo",
-  "exp.cfa.l2": "Valutazione con DCF, multipli di mercato e transazioni comparabili",
-  "exp.cfa.l3": "Report di equity research consegnato in team, con scadenze strette",
-  "exp.rge.title": "Stagista in Amministrazione e Contabilità",
+  "exp.cfa.desc": "Coautore di un report di equity research con <strong>target price e raccomandazione d'investimento</strong> su <strong>Industrie De Nora S.p.A.</strong> (Euronext Milan), nella competizione globale di valutazione d'azienda del CFA Institute.",
+  "exp.cfa.l1": "Valutazione della società con DCF, multipli di mercato e transazioni comparabili",
+  "exp.cfa.l2": "Analisi di oltre 10 bilanci, dei trend di settore e del posizionamento competitivo",
+  "exp.cfa.l3": "Report e valutazione consegnati con scadenze strette, in un team universitario",
+  "exp.rge.title": "Stagista in Contabilità e Amministrazione",
   "exp.rge.role": "RGE Associated · Agenzia assicurativa",
-  "exp.rge.desc": "Un anno di stage in <strong>R.G.E. Associated</strong>, agenzia assicurativa: contabilità e supporto alle attività quotidiane.",
-  "exp.rge.l1": "Gestione della documentazione contabile, fatture e riconciliazioni",
-  "exp.rge.l2": "Supporto nella preparazione dei report finanziari e nelle attività quotidiane",
-  "exp.rge.l3": "Rispetto dei principi contabili e della normativa assicurativa",
+  "exp.rge.desc": "Un anno di stage in <strong>R.G.E. Associated</strong>, agenzia assicurativa, per una contabilità accurata e conforme.",
+  "exp.rge.l1": "Tenuta della documentazione contabile, gestione delle fatture e riconciliazioni dei conti",
+  "exp.rge.l2": "Supporto alla reportistica finanziaria periodica",
+  "exp.rge.l3": "Supporto alla conformità contabile e regolamentare",
   "proj.title": "Progetti",
   "proj.rge.role": "Sito di R.G.E. Associated · Agenzia assicurativa",
   "proj.rge.desc": "Un tema WordPress su misura con le schede del personale e delle coperture, la sezione trasparenza IVASS, il badge degli orari in tempo reale e un <strong>simulatore della prova RUI</strong> con tutti i 1.758 quesiti ufficiali.",
@@ -85,8 +85,10 @@ const IT = {
   "skills.s5": "Gestione del tempo",
   "skills.s6": "Capacità relazionali",
   "skills.s7": "Gestione clienti (CRM)",
-  "skills.c.excel": "✓ test LinkedIn superato",
-  "skills.c.bmc": "✓ Bloomberg Market Concepts",
+  "skills.s8": "Comunicazione",
+  "skills.certs": "Certificazioni",
+  "skills.c.excel": "Modellazione finanziaria avanzata",
+  "skills.c.bmc": "✓ certificazione BMC",
   "skills.c.py": "progetto VaR &amp; Expected Shortfall",
   "skills.native": "Madrelingua",
   "skills.elem": "Base",
@@ -105,7 +107,7 @@ const IT = {
   "footer.cv": "Apri il CV",
   "footer.close": "LRNZ chiude a <b class=\"mono\">110,00 ▲</b>",
   "footer.thanks": "Grazie della visita 🦅",
-  "contact.text": "<strong>Cerco uno stage</strong> in investment banking o nei mercati dei capitali <strong>da gennaio 2027</strong>, principalmente in Europa. E sono sempre pronto per una bella chiacchierata sui mercati.",
+  "contact.text": "<strong>Cerco uno stage</strong> in Investment Banking (M&amp;A / ECM) o Capital Markets <strong>da gennaio 2027</strong>, principalmente in Europa e con <strong>disponibilità a trasferirmi</strong>. E sono sempre pronto per una bella chiacchierata sui mercati.",
 };
 
 const EN_FACTS = {
@@ -357,6 +359,21 @@ menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("is-open
 $$("#navLinks a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
 addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); menuBtn.focus(); } });
 document.addEventListener("click", (e) => { if (!nav.contains(e.target)) setMenu(false); });
+
+// ===== Desktop: once the bar scrolls away, it docks as a small pill top-right =====
+let navEnd = 0;
+const measureNav = () => { if (!nav.classList.contains("is-compact")) navEnd = nav.offsetTop + nav.offsetHeight; };
+const dock = () => {
+  measureNav();
+  const compact = innerWidth > 900 && scrollY > navEnd;
+  if (compact === nav.classList.contains("is-compact")) return;
+  if (compact) document.documentElement.style.setProperty("--nav-h", nav.offsetHeight + 12 + "px");
+  else setMenu(false);
+  nav.classList.toggle("is-compact", compact);
+};
+addEventListener("scroll", dock, { passive: true });
+addEventListener("resize", dock);
+dock();
 
 // ===== Tab bar (phones): mark the section in view =====
 const tabs = $$(".tabbar a");

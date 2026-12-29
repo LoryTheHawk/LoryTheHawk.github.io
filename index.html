@@ -227,6 +227,32 @@ p, li, dt, figcaption { text-wrap: pretty; }
 .nav.is-open .nav__menu .l1 { transform: translateY(4px) rotate(45deg); }
 .nav.is-open .nav__menu .l2 { transform: translateY(-4px) rotate(-45deg); }
 
+/* ---------- Compact dock (desktop, after scrolling) ---------- */
+.nav-spacer { display: none; }
+@media (min-width: 901px) {
+  .nav.is-compact { position: fixed; top: 16px; right: 16px; margin: 0; gap: 6px; animation: dock-in 0.25s ease-out; }
+  .nav.is-compact + .nav-spacer { display: block; height: var(--nav-h, 64px); }
+  .nav.is-compact .nav__menu { display: grid; }
+  .nav.is-compact .nav__links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 230px;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+    border-radius: 22px;
+    background: var(--bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-hi), 0 24px 60px rgba(0, 0, 0, 0.3);
+  }
+  .nav.is-compact.is-open .nav__links { display: flex; animation: pop 0.2s ease-out; }
+  .nav.is-compact .nav__links a { padding: 0.7rem 1rem; border-radius: 14px; font-size: 0.95rem; color: var(--text); }
+  .nav.is-compact .nav__links a:hover, .nav.is-compact .nav__links a:focus-visible { background: var(--accent-soft); color: var(--accent); }
+}
+@keyframes dock-in { from { opacity: 0; transform: translateY(-10px) scale(0.96); } }
+
 /* ---------- Tab bar (phones) ---------- */
 .tabbar { display: none; }
 .tabbar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -456,6 +482,10 @@ h3 { margin: 0.25rem 0 0.35rem; font: 700 1.2rem/1.3 "Inter", sans-serif; letter
   border-radius: inherit;
   transition: width 1.2s cubic-bezier(.2, .8, .2, 1);
 }
+.certs__title { margin: 1.6rem 0 0.7rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: 0.95rem; }
+.certs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.certs li { display: flex; flex-direction: column; font-size: 0.88rem; line-height: 1.35; }
+.certs span { color: var(--muted); font-size: 0.78rem; }
 .langs { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
 .langs li { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); }
 .langs li:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -729,6 +759,7 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
       <button class="pill nav__menu" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg></button>
     </div>
   </header>
+  <div class="nav-spacer" aria-hidden="true"></div>
 
   <main id="top">
     <!-- Hero -->
@@ -790,7 +821,7 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
           <p class="about__lead" data-i18n="about.lead">Finance student between <strong>Milan</strong> and <strong>Warsaw</strong>, aiming for <strong>investment banking</strong> and <strong>capital markets</strong>.</p>
           <p class="about__now"><span data-i18n="about.now">Currently</span> <span class="typed mono" id="typed"></span><span class="caret" aria-hidden="true">▍</span></p>
           <div class="highlights">
-            <div class="hl card"><span class="hl__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div><b data-i18n="about.h1.t">Focus</b><p data-i18n="about.h1.d">Investment banking, M&amp;A and capital markets</p></div></div>
+            <div class="hl card"><span class="hl__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div><b data-i18n="about.h1.t">Focus</b><p data-i18n="about.h1.d">Investment banking (M&amp;A / ECM) and capital markets</p></div></div>
             <div class="hl card"><span class="hl__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/></svg></span><div><b data-i18n="about.h2.t">Toolkit</b><p data-i18n="about.h2.d">Financial modeling, quantitative analysis, risk assessment</p></div></div>
             <div class="hl card"><span class="hl__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b data-i18n="about.h3.t">Mindset</b><p data-i18n="about.h3.d">Data-driven, results-oriented, at home in multicultural teams</p></div></div>
             <div class="hl card"><span class="hl__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></span><div><b data-i18n="about.h4.t">Side quest</b><p data-i18n="about.h4.d">Coding with R, Python and HTML / CSS / JS, like this site</p></div></div>
@@ -804,13 +835,13 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
       <h2 class="section__title"><span class="mono">02</span> <span data-i18n="edu.title">Education</span></h2>
       <ol class="timeline">
         <li class="card tl">
-          <div class="tl__meta mono" data-i18n="edu.k.date">Fall 2026 · Warsaw</div>
+          <div class="tl__meta mono" data-i18n="edu.k.date">Sep 2026 – Feb 2027 · Warsaw</div>
           <h3>Kozminski University</h3>
-          <p class="tl__role" data-i18n="edu.k.role">Exchange Semester · #24 globally and #1 in CEE (FT 2026)</p>
-          <p data-i18n="edu.k.desc">CFA track: Portfolio Management, Alternative Investments, M&amp;A and Advanced Risk Management.</p>
+          <p class="tl__role" data-i18n="edu.k.role">Exchange Semester · #1 business school in CEE, #24 globally (FT 2026)</p>
+          <p data-i18n="edu.k.desc">Relevant courses: M&amp;A, Portfolio Management, Alternative Investments and Advanced Risk Management.</p>
         </li>
         <li class="card tl">
-          <div class="tl__meta mono" data-i18n="edu.u.date">2025 – 2027 · Milan</div>
+          <div class="tl__meta mono" data-i18n="edu.u.date">2025 – 2027 (expected) · Milan</div>
           <h3>Catholic University of the Sacred Heart (UCSC)</h3>
           <p class="tl__role" data-i18n="edu.u.role">M.Sc. in Banking and Finance</p>
           <ul class="tags">
@@ -846,24 +877,24 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
       <div class="grid2">
         <article class="card exp">
           <div class="tl__meta mono">Nov 2024 – Feb 2025 · Rome / Milan</div>
-          <h3>Equity Research | CFA Research Challenge 2025</h3>
-          <p class="tl__role">CFA Society Italy · Sapienza team</p>
-          <p data-i18n="exp.cfa.desc">In-depth equity research on <strong>Industrie De Nora S.p.A.</strong>, listed on the Italian Stock Exchange.</p>
+          <h3>Equity Research Analyst | CFA Institute Research Challenge 2025</h3>
+          <p class="tl__role">CFA Society Italy · Sapienza University team</p>
+          <p data-i18n="exp.cfa.desc">Co-authored an equity research report with a <strong>target price and investment recommendation</strong> on <strong>Industrie De Nora S.p.A.</strong> (Euronext Milan), in the CFA Institute’s global company-valuation competition.</p>
           <ul class="checks">
-            <li data-i18n="exp.cfa.l1">Analysed 10+ financial statements, industry trends and competitive positioning</li>
-            <li data-i18n="exp.cfa.l2">Valuation with DCF, trading comparables and precedent transactions</li>
-            <li data-i18n="exp.cfa.l3">Delivered an equity research report in a diverse team, under tight deadlines</li>
+            <li data-i18n="exp.cfa.l1">Valued the company using DCF, trading comparables and precedent transactions</li>
+            <li data-i18n="exp.cfa.l2">Analysed 10+ financial statements, industry trends and competitive positioning</li>
+            <li data-i18n="exp.cfa.l3">Delivered the report and its valuation under tight deadlines as part of a university team</li>
           </ul>
         </article>
         <article class="card exp">
           <div class="tl__meta mono">Sep 2022 – Sep 2023 · Salerno</div>
-          <h3 data-i18n="exp.rge.title">Administration &amp; Accounting Intern</h3>
+          <h3 data-i18n="exp.rge.title">Accounting &amp; Administration Intern</h3>
           <p class="tl__role" data-i18n="exp.rge.role">RGE Associated · Insurance Agency</p>
-          <p data-i18n="exp.rge.desc">One-year internship at <strong>R.G.E. Associated</strong>, an insurance agency: bookkeeping and support to daily operations.</p>
+          <p data-i18n="exp.rge.desc">One-year internship at <strong>R.G.E. Associated</strong>, an insurance agency, keeping the books accurate and compliant.</p>
           <ul class="checks">
-            <li data-i18n="exp.rge.l1">Managed financial records, processed invoices and reconciled accounts</li>
-            <li data-i18n="exp.rge.l2">Helped prepare financial reports and supported daily operations</li>
-            <li data-i18n="exp.rge.l3">Kept the agency compliant with accounting standards and insurance regulations</li>
+            <li data-i18n="exp.rge.l1">Maintained financial records, processed invoices and performed account reconciliations</li>
+            <li data-i18n="exp.rge.l2">Supported periodic financial reporting</li>
+            <li data-i18n="exp.rge.l3">Supported accounting and regulatory compliance</li>
           </ul>
         </article>
       </div>
@@ -925,7 +956,7 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
         <div class="card">
           <h3 data-i18n="skills.fin">Finance</h3>
           <ul class="tags tags--plain">
-            <li>Corporate Finance</li><li>Valuation</li><li>Equity Research</li><li>Financial Analysis</li>
+            <li>Financial Modeling</li><li>Valuation (DCF, Comps, Precedents)</li><li>Financial Statement Analysis</li><li>Corporate Finance</li><li>Equity Research</li>
             <li>Capital Markets</li><li>Bond &amp; Stock Markets</li><li>Portfolio Management</li><li>Risk Management</li>
             <li>Derivatives Pricing</li><li>Banking</li><li>Financial Reporting</li><li>Accounting &amp; Auditing</li>
           </ul>
@@ -933,19 +964,26 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
         <div class="card">
           <h3 data-i18n="skills.tech">Tech</h3>
           <div class="bars" id="bars">
-            <div class="bar" data-level="60"><span>Excel <em class="cert" data-i18n="skills.c.excel">✓ LinkedIn Skill Assessment</em></span><i></i></div>
+            <div class="bar" data-level="80"><span>Excel <em class="cert" data-i18n="skills.c.excel">Advanced financial modeling</em></span><i></i></div>
+            <div class="bar" data-level="65"><span>PowerPoint</span><i></i></div>
             <div class="bar" data-level="60"><span>R</span><i></i></div>
-            <div class="bar" data-level="30"><span>Bloomberg <em class="cert" data-i18n="skills.c.bmc">✓ Bloomberg Market Concepts</em></span><i></i></div>
+            <div class="bar" data-level="30"><span>Bloomberg Terminal <em class="cert" data-i18n="skills.c.bmc">✓ BMC certified</em></span><i></i></div>
             <div class="bar" data-level="30"><span>Python <em class="cert" data-i18n="skills.c.py">VaR &amp; Expected Shortfall project</em></span><i></i></div>
             <div class="bar" data-level="35"><span>HTML / CSS / JS</span><i></i></div>
           </div>
+          <h4 class="certs__title" data-i18n="skills.certs">Certifications</h4>
+          <ul class="certs">
+            <li><b>Bloomberg Market Concepts</b><span>Bloomberg · Feb 2026</span></li>
+            <li><b>Investment Risk Management</b><span>Coursera · Nov 2024</span></li>
+            <li><b>Introduction to Data Analysis using Microsoft Excel</b><span>Coursera · Oct 2024</span></li>
+          </ul>
         </div>
         <div class="card">
           <h3 data-i18n="skills.soft">Soft skills</h3>
           <ul class="tags tags--plain">
             <li data-i18n="skills.s1">Analytical Skills</li><li data-i18n="skills.s2">Problem Solving</li><li data-i18n="skills.s3">Teamwork</li>
             <li data-i18n="skills.s4">Team Leadership</li><li data-i18n="skills.s5">Time Management</li><li data-i18n="skills.s6">Interpersonal Skills</li>
-            <li data-i18n="skills.s7">Client Relationship (CRM)</li>
+            <li data-i18n="skills.s7">Client Relationship (CRM)</li><li data-i18n="skills.s8">Communication</li>
           </ul>
         </div>
         <div class="card">
@@ -975,7 +1013,7 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
     <!-- Contact -->
     <section id="contact" class="section contact card">
       <h2 data-i18n="contact.title">Let's talk finance (or pasta)</h2>
-      <p data-i18n="contact.text">I'm <strong>looking for an internship</strong> in investment banking or capital markets <strong>from January 2027</strong>, mainly in Europe. Always up for a good conversation about markets, too!</p>
+      <p data-i18n="contact.text">I'm <strong>looking for an internship</strong> in Investment Banking (M&amp;A / ECM) or Capital Markets <strong>from January 2027</strong>, mainly in Europe and <strong>open to relocation</strong>. Always up for a good conversation about markets, too!</p>
       <div class="hero__cta">
         <a class="btn btn--accent" href="mailto:lor.ferraioli@gmail.com">lor.ferraioli@gmail.com</a>
         <a class="btn" href="https://www.linkedin.com/in/lorenzoferraioli" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -1266,6 +1304,6 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
   </dialog>
 
   <div class="flyer" id="flyer" aria-hidden="true">🦅</div>
-  <script src="script.js?v=28" defer></script>
+  <script src="script.js?v=29" defer></script>
 </body>
 </html>
