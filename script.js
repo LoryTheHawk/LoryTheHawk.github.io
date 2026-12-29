@@ -102,6 +102,15 @@ const IT = {
   "int.f2": "⚽ Il calcio mi ha insegnato che anche le migliori strategie hanno bisogno di gioco di squadra.",
   "int.f3": "✈️ Roma, Milano, Varsavia… il mio portafoglio di città è ben diversificato.",
   "int.f4": "🍝 Regola numero uno: la pasta non si spezza. Mai. È un vincolo di bilancio non negoziabile.",
+  "label.logo": "Lorenzo Ferraioli, torna su",
+  "label.main": "Principale",
+  "label.theme": "Cambia tema",
+  "label.chart": "Un grafico di borsa scherzoso della carriera di Lorenzo",
+  "label.chartSvg": "Grafico della carriera",
+  "label.stats": "Numeri chiave",
+  "label.sections": "Sezioni",
+  "label.toTop": "Torna su",
+  "label.close": "Chiudi",
   "contact.title": "Parliamo di finanza (o di pasta)",
   "footer.clock": "a Varsavia",
   "footer.cv": "Apri il CV",
@@ -118,6 +127,7 @@ const EN_FACTS = {
 };
 
 const original = new Map($$("[data-i18n]").map((el) => [el, el.innerHTML]));
+const originalLabels = new Map($$("[data-i18n-label]").map((el) => [el, el.getAttribute("aria-label")]));
 let lang = store.get("lang") === "it" ? "it" : "en";
 
 function t(key) {
@@ -130,8 +140,10 @@ function applyLang() {
   for (const [el, html] of original) {
     el.innerHTML = lang === "it" && IT[el.dataset.i18n] ? IT[el.dataset.i18n] : html;
   }
+  for (const [el, label] of originalLabels) {
+    el.setAttribute("aria-label", lang === "it" && IT[el.dataset.i18nLabel] ? IT[el.dataset.i18nLabel] : label);
+  }
   $("#lang").textContent = lang === "it" ? "EN" : "IT";
-  activeMilestone = null;
 }
 
 $("#lang").addEventListener("click", () => {
@@ -155,7 +167,6 @@ function applyTheme(choice) {
   else delete document.documentElement.dataset.theme;
   renderTheme();
 }
-store.set("theme", ""); // drop the value older versions saved on every visit
 applyTheme(store.get("themeChoice"));
 themeBtn.addEventListener("click", () => {
   const next = currentTheme() === "light" ? "dark" : "light";
@@ -192,8 +203,6 @@ const milestones = [
   { x: 4, y: 88, en: "<b>Sep 2026</b> · Exchange semester at Kozminski, Warsaw 🇵🇱", it: "<b>Set 2026</b> · Semestre di scambio alla Kozminski, Varsavia 🇵🇱" },
   { x: 5, y: 100, en: "<b>Next</b> · Investment banking & capital markets? 🚀", it: "<b>Prossimamente</b> · Investment banking e mercati dei capitali? 🚀" },
 ];
-let activeMilestone = null;
-
 function drawChart() {
   const W = 400, H = 200, padL = 8, padR = 12, padT = 14, padB = 22;
   const maxX = milestones.length - 1;
@@ -229,10 +238,7 @@ function drawChart() {
     .join("");
 
   $$(".dot").forEach((dot) => {
-    const show = () => {
-      activeMilestone = Number(dot.dataset.i);
-      $("#tip").innerHTML = milestones[activeMilestone][lang];
-    };
+    const show = () => { $("#tip").innerHTML = milestones[dot.dataset.i][lang]; };
     dot.addEventListener("mouseenter", show);
     dot.addEventListener("focus", show);
     dot.addEventListener("click", show);
@@ -326,7 +332,7 @@ $("#hawk").addEventListener("click", (e) => {
   flyer.classList.remove("is-flying");
   void flyer.offsetWidth; // restart the animation
   flyer.classList.add("is-flying");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 });
 
 $("#year").textContent = new Date().getFullYear();
@@ -385,5 +391,5 @@ const tabObserver = new IntersectionObserver((entries) => {
     tabFor(e.target.id)?.setAttribute("aria-current", "true");
   });
 }, { rootMargin: "-45% 0px -50% 0px" });
-["about", "projects", "skills", "contact"].forEach((id) => tabObserver.observe(document.getElementById(id)));
+$$("main section[id]").forEach((s) => tabObserver.observe(s));
 applyLang();
