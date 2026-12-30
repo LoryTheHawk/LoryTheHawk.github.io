@@ -426,16 +426,21 @@ h3 { margin: 0.25rem 0 0.35rem; font: 700 1.2rem/1.3 "Inter", sans-serif; letter
 /* Education: three glass cards */
 .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .tl { display: flex; flex-direction: column; padding: clamp(1.3rem, 2.4vw, 1.8rem); min-width: 0; }
-.tl__meta { color: var(--accent); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.tl__meta { display: block; margin-bottom: 0.35rem; color: var(--accent); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .tl__role { color: var(--muted); margin: 0 0 0.9rem; font-size: 0.92rem; line-height: 1.45; }
 .tl p { margin-top: 0; }
 .tl p:last-child { margin-bottom: 0; }
-.thesis-cta { margin-top: auto; padding-top: 1rem; }
-.tl__thesis { margin: 0 0 0.9rem; font-size: 0.92rem; line-height: 1.5; }
+.tl__label { margin: 0 0 0.55rem; color: var(--muted); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.tl__thesis { margin: 1.1rem 0 0; font-size: 0.92rem; line-height: 1.5; }
+.tl__cta { align-self: flex-start; margin-top: 0.9rem; }
+.tl__foot { margin-top: auto; padding-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem 1rem; }
+.tl__foot::before { content: ""; flex-basis: 100%; height: 1px; margin: 0.4rem 0 0.2rem; background: var(--line); }
+.tl__status { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.86rem; font-weight: 600; }
+.tl__status svg { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: var(--up); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
 .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .tags li { font-size: 0.8rem; line-height: 1.3; padding: 0.35rem 0.75rem; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); }
-.tl .tags { margin-bottom: 0.2rem; }
+.tl .tags { margin-bottom: 1.2rem; }
 
 /* Generic grids and cards */
 .grid2 > * { min-width: 0; }
@@ -835,26 +840,36 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
       <h2 class="section__title"><span class="mono">02</span> <span data-i18n="edu.title">Education</span></h2>
       <ol class="timeline">
         <li class="card tl">
-          <div class="tl__meta mono" data-i18n="edu.k.date">Sep 2026 – Feb 2027 · Warsaw</div>
+          <span class="tl__meta mono" data-i18n="edu.k.date">Sep 2026 – Feb 2027 · Warsaw</span>
           <h3>Kozminski University</h3>
           <p class="tl__role" data-i18n="edu.k.role">Exchange Semester · #1 business school in CEE, #24 globally (FT 2026)</p>
-          <p data-i18n="edu.k.desc">Relevant courses: M&amp;A, Portfolio Management, Alternative Investments and Advanced Risk Management.</p>
+          <p class="tl__label" data-i18n="edu.courses">Relevant courses</p>
+          <ul class="tags">
+            <li>M&amp;A</li>
+            <li>Portfolio Management</li>
+            <li>Alternative Investments</li>
+            <li>Advanced Risk Management</li>
+          </ul>
+          <div class="tl__foot"><span class="tl__status"><span class="pulse"></span><span data-i18n="edu.k.status">In progress · Warsaw</span></span></div>
         </li>
         <li class="card tl">
-          <div class="tl__meta mono" data-i18n="edu.u.date">2025 – 2027 (expected) · Milan</div>
+          <span class="tl__meta mono" data-i18n="edu.u.date">2025 – 2027 · Milan</span>
           <h3>Catholic University of the Sacred Heart (UCSC)</h3>
           <p class="tl__role" data-i18n="edu.u.role">M.Sc. in Banking and Finance</p>
+          <p class="tl__label" data-i18n="edu.courses">Relevant courses</p>
           <ul class="tags">
             <li>Advanced Corporate Finance</li>
             <li>Derivative Securities Pricing</li>
             <li>Applied Econometrics</li>
             <li>Applied Statistics for Finance</li>
           </ul>
+          <div class="tl__foot"><span class="tl__status"><span class="pulse"></span><span data-i18n="edu.u.status">In progress · expected Sep 2027</span></span></div>
         </li>
         <li class="card tl">
-          <div class="tl__meta mono" data-i18n="edu.s.date">2022 – 2025 · Rome</div>
+          <span class="tl__meta mono" data-i18n="edu.s.date">2022 – 2025 · Rome</span>
           <h3>University of Rome “La Sapienza”</h3>
-          <p class="tl__role" data-i18n="edu.s.role">B.Sc. in Banking, Insurance and Financial Markets · 110/110 cum laude</p>
+          <p class="tl__role" data-i18n="edu.s.role">B.Sc. in Banking, Insurance and Financial Markets</p>
+          <p class="tl__label" data-i18n="edu.courses">Relevant courses</p>
           <ul class="tags">
             <li>Corporate Finance</li>
             <li>Life/Non-life Insurance</li>
@@ -863,10 +878,9 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
             <li>Accounting &amp; Auditing</li>
             <li>Monetary Policy</li>
           </ul>
-          <div class="thesis-cta">
-            <p class="tl__thesis" data-i18n="edu.s.thesis">Thesis: <em>“The role of Catastrophe Bonds in Disaster Risk Financing and Capital Markets”</em></p>
-            <button class="btn btn--small" type="button" data-open-dialog="thesis" data-i18n="edu.s.read">Read the extract</button>
-          </div>
+          <p class="tl__thesis" data-i18n="edu.s.thesis">Thesis: <em>“The role of Catastrophe Bonds in Disaster Risk Financing and Capital Markets”</em></p>
+          <button class="btn btn--small tl__cta" type="button" data-open-dialog="thesis" data-i18n="edu.s.read">Read the extract</button>
+          <div class="tl__foot"><span class="tl__status tl__status--done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="edu.s.status">Graduated 110/110 cum laude</span></span></div>
         </li>
       </ol>
     </section>
@@ -976,6 +990,7 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
             <li><b>Bloomberg Market Concepts</b><span>Bloomberg · Feb 2026</span></li>
             <li><b>Investment Risk Management</b><span>Coursera · Nov 2024</span></li>
             <li><b>Introduction to Data Analysis using Microsoft Excel</b><span>Coursera · Oct 2024</span></li>
+            <li><b data-i18n="skills.c.rui">RUI qualification exam · Sections A &amp; B</b><span>IVASS</span></li>
           </ul>
         </div>
         <div class="card">
@@ -1304,6 +1319,6 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
   </dialog>
 
   <div class="flyer" id="flyer" aria-hidden="true">🦅</div>
-  <script src="script.js?v=30" defer></script>
+  <script src="script.js?v=31" defer></script>
 </body>
 </html>
