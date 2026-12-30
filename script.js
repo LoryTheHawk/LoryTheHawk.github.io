@@ -396,4 +396,27 @@ const tabObserver = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: "-45% 0px -50% 0px" });
 $$("main section[id]").forEach((s) => tabObserver.observe(s));
+// ===== Phones: dots under each swipeable row of cards =====
+$$(".timeline, #experience .grid2, .projects").forEach((row) => {
+  const cards = [...row.children];
+  const dots = document.createElement("div");
+  dots.className = "dots";
+  dots.setAttribute("aria-hidden", "true");
+  dots.innerHTML = cards.map(() => "<i></i>").join("");
+  row.after(dots);
+  // a row with no link or button inside must still be reachable to scroll it with the keyboard
+  if (!row.querySelector("a, button")) {
+    row.tabIndex = 0;
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-labelledby", row.closest("section").querySelector("h2 [data-i18n]").id ||= row.closest("section").id + "-title");
+  }
+  const mark = () => {
+    const step = cards[1].offsetLeft - cards[0].offsetLeft || 1;
+    const i = Math.round(row.scrollLeft / step);
+    [...dots.children].forEach((d, k) => d.classList.toggle("on", k === i));
+  };
+  row.addEventListener("scroll", mark, { passive: true });
+  addEventListener("resize", mark);
+  mark();
+});
 applyLang();

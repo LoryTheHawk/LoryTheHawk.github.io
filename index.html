@@ -740,7 +740,21 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
 }
-  </style>
+  /* Phones: Education, Experience and Projects become swipeable rows */
+.dots { display: none; }
+@media (max-width: 720px) {
+  .timeline, #experience .grid2, .projects {
+    display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--pad)); padding: 4px var(--pad) 8px; scroll-padding-inline: var(--pad);
+  }
+  .timeline::-webkit-scrollbar, #experience .grid2::-webkit-scrollbar, .projects::-webkit-scrollbar { display: none; }
+  .timeline > *, #experience .grid2 > *, .projects > * { flex: 0 0 86%; scroll-snap-align: start; }
+  .dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+  .dots i { width: 6px; height: 6px; border-radius: 99px; background: var(--muted); opacity: 0.35; transition: width 0.25s, opacity 0.25s; }
+  .dots i.on { width: 18px; opacity: 1; background: var(--accent); }
+}
+</style>
 </head>
 <body>
   <!-- Ticker tape -->
@@ -1319,6 +1333,6 @@ html[lang="it"] .only-en, html:not([lang="it"]) .only-it { display: none; }
   </dialog>
 
   <div class="flyer" id="flyer" aria-hidden="true">🦅</div>
-  <script src="script.js?v=31" defer></script>
+  <script src="script.js?v=32" defer></script>
 </body>
 </html>
